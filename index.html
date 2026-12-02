@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrimeNet Developers — Уебсайт за бизнеса за 3 дни</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
+  <link rel="shortcut icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+</head>
+<body>
+  <canvas id="rain" aria-hidden="true"></canvas>
+
+  <!-- HEADER -->
+  <header class="header">
+    <a href="#main" class="brand">
+      <svg width="26" height="26" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+        <path d="M30 27 L48.5 8.5 V27 H41.5 V21.5 L36 27 Z"/>
+        <path d="M51.5 8.5 L70 27 V45 L62.5 36 V29 H58 V25 L51.5 18.5 Z"/>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M18 37 L23 32 H48.5 V53 H26 V70 L18 62 Z M26 39.5 H41 V45.5 H26 Z"/>
+        <path d="M41 58 H48.5 V76 L41 68.5 Z"/>
+        <path d="M51.5 32 H57 L74 53 V29 L82 37 V62 L76 68 L59 47 V68.5 L51.5 76 Z"/>
+        <path d="M30 62.5 L50 82.5 L63.5 69 V60.5 L72.5 71.5 L50 94 L30 74 Z"/>
+      </svg>
+      <span>PrimeNet Developers</span>
+    </a>
+
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="bg" onclick="setLang('bg')">BG</button>
+        <button type="button" class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
+        <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+      </div>
+
+      <button class="menu-toggle" id="menuBtn" aria-label="Меню">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="menu-overlay" id="menuOverlay">
+      <nav>
+        <a href="#advantages" data-i18n="nav_why">Защо избират нас</a>
+        <a href="#pricing" data-i18n="nav_pricing">Цени</a>
+        <a href="#faq" data-i18n="nav_faq">Въпроси</a>
+        <a href="#contact" data-i18n="nav_contact">Контакти</a>
+      </nav>
+      <div class="menu-bottom">
+        <span>© 2026 PrimeNet Developers</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Плавающая кнопка связи -->
+  <a href="#contact" class="tg-float" aria-label="Contact">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+  </a>
+
+  <main id="main">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-card">
+        <div class="hero-top">
+          <h1 data-i18n-html="hero_title">Уебсайт за бизнеса<br><span>за 3 дни</span></h1>
+          <ul class="hero-services">
+            <li data-i18n="hero_s1">Фиксирана цена €199 / €399</li>
+            <li data-i18n="hero_s2">Старт за 3 дни</li>
+            <li data-i18n="hero_s3">Проверка за сигурност + одит</li>
+            <li data-i18n="hero_s4">Домейнът, сайтът и достъпите са ваши</li>
+          </ul>
+        </div>
+
+        <div class="hero-crosses" aria-hidden="true">
+          <span>+</span><span>+</span><span>+</span><span>+</span>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="hero-copy">
+            <p class="hero-desc" data-i18n-html="hero_desc">
+              Лендинг или уебсайт, който приема заявки и принадлежи изцяло на вас.
+              <span>Структура, текстове, дизайн — за 3 дни. €199 или €399. Фиксирана цена.</span>
+            </p>
+            <div class="hero-actions">
+              <a href="#contact" class="btn-primary" data-i18n="hero_btn1">Калкулирай сайт за 15 минути ↗</a>
+              <a href="#pricing" class="btn-secondary" data-i18n="hero_btn2">Виж тарифите ↓</a>
+            </div>
+          </div>
+
+          <!-- Логотип в правом нижнем углу Hero -->
+          <div class="hero-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="url(#heroLogoGrad)">
+              <defs>
+                <linearGradient id="heroLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.38" />
+                  <stop offset="100%" stop-color="#8e8e93" stop-opacity="0.1" />
+                </linearGradient>
+              </defs>
+              <path d="M30 27 L48.5 8.5 V27 H41.5 V21.5 L36 27 Z"/>
+              <path d="M51.5 8.5 L70 27 V45 L62.5 36 V29 H58 V25 L51.5 18.5 Z"/>
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M18 37 L23 32 H48.5 V53 H26 V70 L18 62 Z M26 39.5 H41 V45.5 H26 Z"/>
+              <path d="M41 58 H48.5 V76 L41 68.5 Z"/>
+              <path d="M51.5 32 H57 L74 53 V29 L82 37 V62 L76 68 L59 47 V68.5 L51.5 76 Z"/>
+              <path d="M30 62.5 L50 82.5 L63.5 69 V60.5 L72.5 71.5 L50 94 L30 74 Z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRUST STRIP -->
+    <ul class="trust-strip">
+      <li data-i18n="trust_1">⊕ Модерна уеб разработка</li>
+      <li data-i18n="trust_2">⊕ Договор и фактура за фирми</li>
+      <li data-i18n="trust_3">⊕ Плащане 50/50</li>
+      <li data-i18n="trust_4">⊕ Проверка за сигурност преди старт</li>
+    </ul>
+
+    <!-- ADVANTAGES -->
+    <section id="advantages">
+      <p class="section-label" data-i18n-html="adv_label"><span>⊕</span> Защо избират нас</p>
+      <h2 class="section-title" data-i18n-html="adv_title">
+        Резултат във всеки проект благодарение на <span class="muted">дизайна и функционалността</span>
+      </h2>
+
+      <div class="advantages-grid">
+        <div class="iphone-stage">
+          <div class="iphone-frame">
+            <div class="iphone-screen">
+              <div class="iphone-status">
+                <span>9:41</span>
+                <span class="dynamic-island"></span>
+                <span>5G 100%</span>
+              </div>
+              <div class="chat-header">
+                <span class="chat-back" data-i18n="chat_back">‹ Чатове</span>
+                <div class="chat-contact">
+                  <strong data-i18n="chat_name">Александър</strong>
+                  <small data-i18n="chat_status">онлайн</small>
+                </div>
+                <div class="chat-avatar" data-i18n="chat_avatar">А</div>
+              </div>
+              <div class="chat-body" id="chatMessages">
+                <div class="chat-day" data-i18n="chat_day">Днес</div>
+              </div>
+              <div class="chat-composer">
+                <div class="composer-input" data-i18n="chat_input">Съобщение</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="benefits-box">
+          <p class="statement" data-i18n-html="adv_statement">
+            <span>Без излишни приказки — само резултат.</span> Обмислен дизайн и инструменти, които улесняват работата.
+          </p>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-top">
+                <strong id="replyCounter" data-target="15" data-suffix=" мин">0 мин</strong>
+                <span class="stat-index">01</span>
+              </div>
+              <div class="stat-details">
+                <h3 data-i18n="stat1_title">Отговаряме до 15 минути</h3>
+                <p data-i18n="stat1_desc">Бързо обсъждаме задачата, даваме конкретна оферта и определяме стъпките за старт без чакане.</p>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top">
+                <strong id="daysCounter" data-target="3" data-suffix=" дни">0 дни</strong>
+                <span class="stat-index">02</span>
+              </div>
+              <div class="stat-details">
+                <h3 data-i18n="stat2_title">До старта на сайта с PrimeNet Developers</h3>
+                <p data-i18n="stat2_desc">Готов сайт за 3 дни без сложни брифове и абонаменти. Старт с 50% от сумата, останалото — след готовност.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <p class="section-label" data-i18n-html="price_label"><span>⊕</span> Прозрачни цени</p>
+      <h2 class="section-title" data-i18n="price_title">Цени</h2>
+
+      <!-- Мобильный переключатель тарифов -->
+      <div class="pricing-tabs" role="tablist" aria-label="Тарифи">
+        <button type="button" class="pricing-tab active" data-price-tab="0" onclick="setPriceTab(0)">
+          <span data-i18n="p1_name">Старт</span>
+        </button>
+        <button type="button" class="pricing-tab" data-price-tab="1" onclick="setPriceTab(1)">
+          <span class="tab-badge-rec" data-i18n="p2_badge">Препоръчано</span>
+          <span data-i18n="p2_name">Развитие</span>
+        </button>
+        <button type="button" class="pricing-tab" data-price-tab="2" onclick="setPriceTab(2)">
+          <span data-i18n="p3_name">Проект</span>
+        </button>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card mobile-active" data-plan-card="0">
+          <div>
+            <div class="price-head">
+              <h3 data-i18n="p1_name">Старт</h3>
+            </div>
+            <p class="price-desc" data-i18n="p1_desc">Лендинг за една услуга или продукт. Всичко необходимо за първите ви заявки.</p>
+            <p class="price-val" data-i18n-html="p1_val">€199 <small>/проект</small></p>
+            <p class="price-scope" data-i18n="p1_scope">1 страница · до 7 секции</p>
+            <ul class="price-list">
+              <li data-i18n="p1_f1">Индивидуален дизайн, структура и текстове</li>
+              <li data-i18n="p1_f2">Мобилна версия и базово SEO</li>
+              <li data-i18n="p1_f3">Форма → директен прием на заявки</li>
+              <li data-i18n="p1_f4">Базова аналитика</li>
+              <li data-i18n="p1_f5">Проверка за сигурност + одит</li>
+              <li data-i18n="p1_f6">Домейн, хостинг и достъпи на ваше име</li>
+              <li data-i18n="p1_f7">14 дни корекции след старт</li>
+            </ul>
+          </div>
+          <div>
+            <p class="price-delivery"><span data-i18n="p_deliv_label">Срок за изпълнение</span><span data-i18n="p1_deliv_val">3–4 работни дни</span></p>
+            <a href="#contact" class="price-btn" data-select-plan="BASIC" data-i18n="p1_btn">Избери Старт — €199</a>
+          </div>
+        </article>
+
+        <article class="price-card" data-plan-card="1">
+          <div>
+            <div class="price-head">
+              <h3 data-i18n="p2_name">Развитие</h3>
+              <span class="badge-rec" data-i18n="p2_badge">Препоръчано</span>
+            </div>
+            <p class="price-desc" data-i18n="p2_desc">За бизнес с реклама — повече страници, форми и аналитика.</p>
+            <p class="price-val" data-i18n-html="p2_val">€399 <small>/проект</small></p>
+            <p class="price-scope" data-i18n="p2_scope">До 12 секции или до 3 страници</p>
+            <ul class="price-list">
+              <li data-i18n="p2_f1">Всичко от план «Старт» в разширен обем</li>
+              <li data-i18n="p2_f2">Структура, текстове и индивидуален дизайн</li>
+              <li data-i18n="p2_f3">До 2 форми + 1 интерактивен елемент</li>
+              <li data-i18n="p2_f4">Директни заявки и аналитика на събития</li>
+              <li data-i18n="p2_f5">Проверка за сигурност + одит</li>
+              <li data-i18n="p2_f6">Домейнът и всички достъпи са ваши</li>
+              <li data-i18n="p2_f7">21 дни корекции след старт</li>
+            </ul>
+          </div>
+          <div>
+            <p class="price-delivery"><span data-i18n="p_deliv_label">Срок за изпълнение</span><span data-i18n="p2_deliv_val">3–4 работни дни</span></p>
+            <a href="#contact" class="price-btn" data-select-plan="PRO" data-i18n="p2_btn">Избери Развитие — €399</a>
+          </div>
+        </article>
+
+        <article class="price-card" data-plan-card="2">
+          <div>
+            <div class="price-head">
+              <h3 data-i18n="p3_name">Проект</h3>
+            </div>
+            <p class="price-desc" data-i18n="p3_desc">Онлайн магазин, специални функции или сложни интеграции. Съгласуваме цената и обема преди старта.</p>
+            <p class="price-val custom-price" data-i18n="p3_val">По оценка</p>
+            <p class="price-scope" data-i18n="p3_scope">Обем според вашата задача</p>
+            <ul class="price-list">
+              <li data-i18n="p3_f1">Обсъждане на заданието и структурата</li>
+              <li data-i18n="p3_f2">Индивидуална оценка на обема</li>
+              <li data-i18n="p3_f3">Интеграции спрямо бизнес процесите ви</li>
+              <li data-i18n="p3_f4">Проверка за сигурност + одит</li>
+              <li data-i18n="p3_f5">Домейнът и всички достъпи са ваши</li>
+              <li data-i18n="p3_f6">Договор с фиксирана цена и срокове</li>
+              <li data-i18n="p3_f7">План за поддръжка след старта</li>
+            </ul>
+          </div>
+          <div>
+            <p class="price-delivery"><span data-i18n="p_deliv_label">Срок за изпълнение</span><span data-i18n="p3_deliv_val">По съгласуван график</span></p>
+            <a href="#contact" class="price-btn" data-select-plan="CHOICE" data-i18n="p3_btn">Обсъди проекта</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Допълнителни опции под стоимостью -->
+      <div class="pricing-addons" data-i18n="pricing_addons">
+        Допълнително: страница — €50 · втори език — €100 · плащане в сайта — €80 · логотип — €100 · одит на съществуващ сайт — €99 · SEO — €75. Редизайн на лендинг — €300. Онлайн магазин — индивидуална оценка.
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="faq-wrap">
+        <div>
+          <h2 class="section-title" data-i18n="faq_title">Въпроси</h2>
+          <p class="faq-subtitle" data-i18n="faq_sub">Отговори на всичко, което трябва да знаете за работата с нас.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary><span data-i18n="faq_q1">На кого принадлежат сайтът, домейнът и хостингът?</span> <span>+</span></summary>
+            <p data-i18n="faq_a1">На вас. Регистрираме домейна и хостинга на ваше име и ви предаваме сайта заедно с всички достъпи.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span data-i18n="faq_q2">Може ли да се плати на части?</span> <span>+</span></summary>
+            <p data-i18n="faq_a2">Да: 50% преди старта и 50% след като сайтът е готов и одобрен от вас.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span data-i18n="faq_q3">Какво включват корекциите след старта?</span> <span>+</span></summary>
+            <p data-i18n="faq_a3">14 дни корекции в базовия пакет и 21 дни в разширения: прецизиране на текстове, снимки и детайли по дизайна.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="contact-card">
+        <div>
+          <h2 class="section-title contact-title" data-i18n="contact_title">Да обсъдим вашия проект</h2>
+          <p class="contact-subtitle" data-i18n="contact_sub">
+            Разкажете ни за вашата задача — ще предложим решение и ще определим следващите стъпки за 15 минути.
+          </p>
+        </div>
+        <form class="contact-form" id="leadForm">
+          <h3 data-i18n="form_title">Калкулираме вашия сайт за 15 минути</h3>
+
+          <label class="field">
+            <span data-i18n="form_name_label">Вашето име*</span>
+            <input type="text" name="fullName" required placeholder="Александър" data-i18n-placeholder="form_name_ph" />
+          </label>
+
+          <label class="field">
+            <span data-i18n="form_contact_label">Телефон*</span>
+            <input type="text" name="phone" required placeholder="+359... или email@example.com" data-i18n-placeholder="form_contact_ph" />
+          </label>
+
+          <label class="field">
+            <span data-i18n="form_email_label">Имейл*</span>
+            <input type="email" name="email" required placeholder="name@example.com" data-i18n-placeholder="form_email_ph" />
+          </label>
+
+          <!-- Кастомный выбор формата сайта -->
+          <div class="field">
+            <span data-i18n="form_plan_label">Формат на сайта</span>
+            <div class="custom-select" id="planSelect">
+              <input type="hidden" name="format" id="planInput" value="CHOICE" />
+
+              <button type="button" class="custom-select-trigger" id="planTrigger" aria-expanded="false">
+                <div class="cs-trigger-text">
+                  <strong id="csSelectedTitle" data-i18n="opt3_title">Помогнете ми да избера</strong>
+                  <small id="csSelectedSub" data-i18n="opt3_sub">Ще подберем решение за вашата задача</small>
+                </div>
+                <svg class="cs-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+
+              <div class="custom-select-menu" id="planMenu">
+                <div class="cs-option" data-plan="BASIC" data-title-key="opt1_title" data-sub-key="opt1_sub">
+                  <div class="cs-opt-info">
+                    <strong data-i18n="opt1_title">Старт</strong>
+                    <small data-i18n="opt1_sub">Лендинг за вашия бизнес</small>
+                  </div>
+                  <span class="cs-opt-right">€199</span>
+                </div>
+
+                <div class="cs-option" data-plan="PRO" data-title-key="opt2_title" data-sub-key="opt2_sub">
+                  <div class="cs-opt-info">
+                    <strong data-i18n="opt2_title">Развитие</strong>
+                    <small data-i18n="opt2_sub">Повече страници и възможности</small>
+                  </div>
+                  <span class="cs-opt-right">€399</span>
+                </div>
+
+                <div class="cs-option selected" data-plan="CHOICE" data-title-key="opt3_title" data-sub-key="opt3_sub">
+                  <div class="cs-opt-info">
+                    <strong data-i18n="opt3_title">Помогнете ми да избера</strong>
+                    <small data-i18n="opt3_sub">Ще подберем решение за вашата задача</small>
+                  </div>
+                  <span class="cs-opt-right">↗</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <label class="field">
+            <span data-i18n="form_details_label">Детайли за проекта</span>
+            <textarea name="details" rows="3" placeholder="Опишете накратко вашата ниша, цели или пожелания..." data-i18n-placeholder="form_details_ph"></textarea>
+          </label>
+
+          <button type="submit" class="submit-btn" id="submitBtn" data-i18n="form_submit">Изпрати запитване</button>
+          <p id="formStatus" class="form-status" data-i18n="form_status">Запитването е прието! Ще се свържем с вас възможно най-скоро.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span data-i18n="footer_copy">© 2026 PrimeNet Developers. Всички права запазени.</span>
+    <span data-i18n="footer_tag">Изработка на сайтове за бизнеса за 3 дни</span>
+  </footer>
+
+  <script src="rain.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
